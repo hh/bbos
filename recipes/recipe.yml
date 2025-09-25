@@ -27,6 +27,7 @@ modules:
         - starship
         - touchegg
         - xdotool
+        - emacs-gtk+x11
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
