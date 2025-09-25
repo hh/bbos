@@ -6,8 +6,8 @@ name: bbos
 description: This is my personal OS image.
 
 # the base image to build on top of (FROM) and the version tag to use
-base-image: ghcr.io/ublue-os/silverblue-main
-image-version: 42 # latest is also supported if you want new updates ASAP
+base-image: ghcr.io/ublue-os/bluefin-dx
+image-version: latest # latest is also supported if you want new updates ASAP
 
 # module configuration, executed in order
 # you can include multiple instances of the same module
@@ -16,15 +16,17 @@ modules:
     files:
       - source: system
         destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
-
   - type: dnf
     repos:
+      nonfree: rpmfusion
       copr:
         - atim/starship
     install:
       packages:
         - micro
         - starship
+        - touchegg
+        - xdotool
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
